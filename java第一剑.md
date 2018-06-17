@@ -40,15 +40,19 @@ char类型是一个单一的 16 位 Unicode 字符，char 数据类型可以储�
 ![](https://upload-images.jianshu.io/upload_images/6649960-4c99d433800ff90f?imageMogr2/auto-orient/strip%7CimageView2/2/w/606)
 **常用方法**
 1. xxxValue（）
+
 包装类转换为基本类型
 ![](https://img-blog.csdn.net/20160822231814354)
 2. valueOf()
+
 基本数据类型转换为包装类
 ![](https://img-blog.csdn.net/20160822232313079)
 3. parseXXX（）
+
 将字符串变成基本数据类型
 例如 String str="123";int i=Integer.parseInt(str);
-
+**注意**
+[-128,127]缓存问题，自动装箱时，对于-128-127之间的值, 为了提高效率Integer类会进行缓存处理， 这个区间的值仍然会当做基本数据类型处理，这个范围之外当做对象来处理。
 ## 运算符
 ## 表达式
 ## 选择和循环
