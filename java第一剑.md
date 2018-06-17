@@ -35,7 +35,20 @@ char类型是一个单一的 16 位 Unicode 字符，char 数据类型可以储�
 **注意：==和equals的区别**
 1. 对于字符串变量：“==”比较两个变量本身的值，即两个对象在内存中的首地址。“equals()”比较字符串中所包含的内容是否相同
 2. 对于非字符串变量来说，"=="和"equals"方法的作用是相同的都是用来比较其对象在堆内存的首地址，即用来比较两个引用变量是否指向同一个对象
-####基本数据类型的包装类
+
+**基本数据类型的包装类**
+![](https://upload-images.jianshu.io/upload_images/6649960-4c99d433800ff90f?imageMogr2/auto-orient/strip%7CimageView2/2/w/606)
+**常用方法**
+1. xxxValue（）
+包装类转换为基本类型
+![](https://img-blog.csdn.net/20160822231814354)
+2. valueOf()
+基本数据类型转换为包装类
+![](https://img-blog.csdn.net/20160822232313079)
+3. parseXXX（）
+将字符串变成基本数据类型
+例如 String str="123";int i=Integer.parseInt(str);
+
 ## 运算符
 ## 表达式
 ## 选择和循环
