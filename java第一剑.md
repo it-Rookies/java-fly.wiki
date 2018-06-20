@@ -178,9 +178,65 @@ abstract void f();
 ### 枚举
 ```
 public enum Weekday{
-
+  SUN,MON,TUS,WED,THU,FRI,SAT
  }
+class Test{
+public static void main(String[] args){
+  Weekday sun=Weekday.SUN;
+  system.out.println(sun);
+ }
+}
 ```
+```
+public enum Weekday {
+    SUN(0),MON(1),TUS(2),WED(3),THU(4),FRI(5),SAT(6);
+
+    private int value;
+
+    private Weekday(int value){
+        this.value = value;
+    }
+
+    public static Weekday getNextDay(Weekday nowDay){
+        int nextDayValue = nowDay.value;
+
+        if (++nextDayValue == 7){
+            nextDayValue =0;
+        }
+
+        return getWeekdayByValue(nextDayValue);
+    }
+
+    public static Weekday getWeekdayByValue(int value) {
+        for (Weekday c : Weekday.values()) {
+            if (c.value == value) {
+                return c;
+            }
+        }
+        return null;
+    }
+}
+
+class Test2{
+    public static void main(String[] args) {
+        System.out.println("nowday ====> " + Weekday.SAT);
+        System.out.println("nowday int ====> " + Weekday.SAT.ordinal());
+        System.out.println("nextday ====> " + Weekday.getNextDay(Weekday.SAT)); // 输出 SUN
+
+        //输出：
+        //nowday ====> SAT
+        //nowday int ====> 6
+        //nextday ====> SUN
+    }
+}
+```
+**常用方法和功能**
+1. WeekDay.valueOf():它的作用是传来一个字符串，然后将它转变为对应的枚举变量。前提是你传的字符串和定义枚举变量的字符串一抹一样，区分大小写。如果你传了一个不存在的字符串，那么会抛出异常。
+2. Weekday.values():这个方法会返回包括所有枚举变量的数组。在该例中，返回的就是包含了七个星期的Weekday[]
+3. 枚举变量的toString（）：该方法直接返回枚举定义枚举变量的字符串，比如MON就返回【”MON”】。
+4. 枚举变量的ordinal（）：默认请款下，枚举类会给所有的枚举变量一个默认的次序，该次序从0开始，类似于数组的下标。而.ordinal()方法就是获取这个次序（或者说下标）
+5. 枚举变量的compareTo()：该方法用来比较两个枚举变量的”大小”，实际上比较的是两个枚举变量的次序，返回两个次序相减后的结果，如果为负数
+6. 枚举类的name()：它和toString()方法的返回值一样
 ### Annotation
 ### 内部类
 ## 数组
