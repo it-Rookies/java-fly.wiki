@@ -230,6 +230,7 @@ class Test2{
     }
 }
 ```
+
 **常用方法和功能**
 1. WeekDay.valueOf():它的作用是传来一个字符串，然后将它转变为对应的枚举变量。前提是你传的字符串和定义枚举变量的字符串一抹一样，区分大小写。如果你传了一个不存在的字符串，那么会抛出异常。
 2. Weekday.values():这个方法会返回包括所有枚举变量的数组。在该例中，返回的就是包含了七个星期的Weekday[]
@@ -237,6 +238,16 @@ class Test2{
 4. 枚举变量的ordinal（）：默认请款下，枚举类会给所有的枚举变量一个默认的次序，该次序从0开始，类似于数组的下标。而.ordinal()方法就是获取这个次序（或者说下标）
 5. 枚举变量的compareTo()：该方法用来比较两个枚举变量的”大小”，实际上比较的是两个枚举变量的次序，返回两个次序相减后的结果，如果为负数
 6. 枚举类的name()：它和toString()方法的返回值一样
+**枚举类的实现原理**
+```
+public enum Weekday {
+    SUN,MON,TUS,WED,THU,FRI,SAT
+}
+```
+编译后
+![](https://img-blog.csdn.net/20170213142104385?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvcXFfMzE2NTU5NjU=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
+1. 枚举类继承了java.lang.Enum类！所以说，枚举类不能再继承其他类了，因为默认已经继承了Enum类并且，这个类是final的！所以它不能被继承！
+2. 枚举变量：SUN,MON,TUS,WED,THU,FRI,SAT就是类WeekDay的对象。
 ### Annotation
 ### 内部类
 ## 数组
