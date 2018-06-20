@@ -176,6 +176,11 @@ abstract class Instrument{
 abstract void f();
 ```
 ### 枚举
+```
+public enum Weekday{
+
+ }
+```
 ### Annotation
 ### 内部类
 ## 数组
