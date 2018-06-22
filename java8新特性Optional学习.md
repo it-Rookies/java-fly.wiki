@@ -266,14 +266,11 @@ public static <T> List<T> toList(Optional<T> option) {
 ```
 但是在java8里，其实只需要这么写
 ```
-
-2
-3
-4
-5
 import static java.util.stream.Collectors.*;
 //转为List
 List<String> list = collect(opt, toList());
 //转为Set
 Set<String>  set  = collect(opt, toSet());
 ```
+
+本文转载自https://www.cnblogs.com/xingzc/p/5778090.html
