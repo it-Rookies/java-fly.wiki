@@ -1,4 +1,6 @@
 # spring-ContextRefreshedEvent事件监听器
+ 注意這個事件是spring容器初始化完成后，zhixing
+在Spring中可以通过ApplicationListener来实现相关的功能，加载完成后触发contextrefreshedevent事件（上下文件刷新事件）
 有时候我们在spring容器启动完成后，我们需要做一些处理动作，这个时候怎么做呢？
 spring提供了事件监听器的处理机制。
 spring提供了内置的几类的事件：
