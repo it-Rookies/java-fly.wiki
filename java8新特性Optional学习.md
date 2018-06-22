@@ -250,7 +250,9 @@ return person.
         isPresent();
 ```
 **将一个Optional转为List或者Set**
+
 Optional是一个集合，虽然里面只有0或者1个元素，但它一样是一个集合。如果要转为List或者Set，一般的写法可以是：
+
 ```
  public static <T> List<T> toList(Optional<T> option){
   return option.map(Collection::singletonList).orElse(Collection.emptyList());
