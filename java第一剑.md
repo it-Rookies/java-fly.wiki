@@ -276,9 +276,16 @@ arrayName=new type[length];
 遍历数组可以只用foreach循环for（type a ： array）{}
 [数组学习](https://www.jianshu.com/p/4c80a972aedb)
 
-## 继承和实现
 ## 异常
-## package和jar包
+java的异常机制主要依赖于try、catch、finally、throws、throw。
+**异常处理机制**
+try{}catch（）{}
+
+finally一般用来处理资源的回收。
+
+
+使用throws处理异常：当前方法不知道如何处理异常，可以throws异常。
+[异常](https://www.jianshu.com/p/3304b0a94701)
 ## 序列化和反序列化
 ## 正则表达式
 ## 重载和重写
