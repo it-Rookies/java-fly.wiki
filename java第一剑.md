@@ -248,8 +248,17 @@ public enum Weekday {
 ![](https://img-blog.csdn.net/20170213142104385?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQvcXFfMzE2NTU5NjU=/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/SouthEast)
 1. 枚举类继承了java.lang.Enum类！所以说，枚举类不能再继承其他类了，因为默认已经继承了Enum类并且，这个类是final的！所以它不能被继承！
 2. 枚举变量：SUN,MON,TUS,WED,THU,FRI,SAT就是类WeekDay的对象。
-### Annotation
 ### 内部类
+**内部类作用**
+1. 提供更好的封装，可以把内部类隐藏在外部类之内，不允许同一个包中其他类访问
+2. 内部类成员可以直接访问外部类的私有数据，但是外部类不能访问内部类的实现细节如内部类的成员
+3. 匿名内部类适合用于创建那些仅需要使用一次的类
+4. 内部类比外部类多使用三个修饰符：private、protected、static
+5. 非静态内部类不能拥有静态成员
+内部类分为静态内部类和非静态内部类。用static修饰一个内部类，则它属于外部类本身，而不属于类的某个对象，使用static修饰的内部类称为类内部类，有的地方也称为静态内部类，静态内部类只能访问外部类的类成员，不能访问外部类的实例成员，（静态成员不能访问非静态成语）
+![](https://upload-images.jianshu.io/upload_images/11282935-a602083f6be9da04?imageMogr2/auto-orient/strip%7CimageView2/2/w/425)
+编译后：两个class文件：Outer.clas和Outer$Inner.class
+学习参考[内部类](https://www.jianshu.com/p/7ec50a69ea89)
 ## 数组
 ## 继承和实现
 ## 异常
