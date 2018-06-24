@@ -260,6 +260,22 @@ public enum Weekday {
 编译后：两个class文件：Outer.clas和Outer$Inner.class
 学习参考[内部类](https://www.jianshu.com/p/7ec50a69ea89)
 ## 数组
+### 定义数组
+type[] arrayName;
+### 数组初始化
+**静态初始化数组**
+arrayName=new Type[]{element1,element2,...}
+
+或者
+
+Type[] arrayName={e1,e2,..}
+**动态初始化**
+arrayName=new type[length];
+执行动态初始化时，只需指定数组的长度，为每个数组元素分配内存空间，系统为数组元素初始化值。整数类型默认0，浮点型默认0.0，字符型：'\u0000',布尔型：false，引用：null
+**foreach**
+遍历数组可以只用foreach循环for（type a ： array）{}
+[数组学习](https://www.jianshu.com/p/4c80a972aedb)
+
 ## 继承和实现
 ## 异常
 ## package和jar包
