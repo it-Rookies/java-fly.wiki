@@ -2,9 +2,10 @@
 java集合大致分为4大类：Set、List、Queue、Map
 
 java集合类主要有两个接口派生：Collection和Map
-![](https://img-blog.csdn.net/20160909083620956?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQv/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/Center)
 
-![](https://img-blog.csdn.net/20160909083646398?watermark/2/text/aHR0cDovL2Jsb2cuY3Nkbi5uZXQv/font/5a6L5L2T/fontsize/400/fill/I0JBQkFCMA==/dissolve/70/gravity/Center)
+![](https://img.alicdn.com/tfs/TB1p2CgBTtYBeNjy1XdXXXXyVXa-1034-493.png)
+
+![](https://img.alicdn.com/tfs/TB1mLCgBTtYBeNjy1XdXXXXyVXa-909-405.png)
 ## 使用Lambda表达式遍历集合
 java8为Iterable接口新增了一个forEach（Consumer action）默认方法，该方法所需参数的类型是一个函数式接口。当程序调用Iterable的forEach（Consumers action）遍历集合元素时，程序会将集合元素传给Consumer的accept（T t）方法。
 ```
