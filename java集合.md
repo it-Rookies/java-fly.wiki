@@ -52,3 +52,21 @@ TreeSet ts= new TreeSet((o1,o2)->{
   return m1.age>m2.age?-1:0;
 });
 ```
+# List集合
+ArrayList和Vector：都是基于数组实现。
+# Queue集合
+1. void add (Object obj)元素加入队尾
+2.Object element（）获取队头元，不删除
+3. boolean offer（Object e）元素加入队列尾部
+4. Object peek（）获取队列头部元素，不删除元素
+5. Object poll（）获取队头元素并删除元素
+6.Object remove（）获取队头元素并删除元素
+Queue接口有一个PriorityQueue实现类，Queue有一个Deque接口，它是一个双端队列，提供ArrayD额却和LinkedList两个实现类。
+## PriorityQueue
+它是一个比较标准的队列实现类，保存的元素顺序是按照大小进行重新排序。自然排序和定制排序。
+## Deque和ArrayDeque实现类
+ArrayDeque也可以当做栈来使用
+## LinkedList实现类
+LinkedList是List接口的实现类，同时实现了Deque。内部是以链表形式来保存集合元素。
+# Map
+HashMap、Hashtable、LinkedHashMap（双向链表维护key-Value对次序）、TreeMap（实现SortedMap）、IdentityHashMap
