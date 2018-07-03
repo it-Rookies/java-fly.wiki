@@ -25,3 +25,15 @@ while((temp=fis.read(bytes))!=-1){
  System.out.println(bytes,0,temp);
 }
 ```
+### 关闭流
+```
+finally{
+    try{
+        if(fis!=null){
+            fis.close();
+        }
+    }catch(Exception e){
+        e.printStackTrace();
+    }
+}
+```
