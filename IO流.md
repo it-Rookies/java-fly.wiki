@@ -38,3 +38,17 @@ finally{
 }
 ```
 ## FileOutputStream
+### 创建FileOutputStream
+1.构造方法1，传入表示文件路径的字符串：public FileOutputStream(String name) 
+2.public FileOutputStream(String name, boolean append)，apeend表示是否可以向文件中追加内容
+3.构造方法3，传入File对象：public FileOutputStream(File file)
+4.构造方法4：public FileOutputStream(File file, boolean append)
+### 写入数据
+```
+String msg="Hello java";
+//将字符串转换为byte数组
+byte[] bytes=msg.getBytes();
+fos.write(bytes);
+//推荐最后为了保证数据完全写入硬盘，因此需要执行刷新操作
+fos.flush();//强制写入
+```
