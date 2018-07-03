@@ -1,1 +1,27 @@
-#IO流
+# IO流
+根据方向：输入流和输出流。根据读取方式：字节流和字符流。字节流以Stream结尾，读取视频、声音、图片等二进制文件，字符流含有Reader和Writer，适合读取纯文本文件。字符流一次读取2个字节。
+## 字节流
+![](https://upload-images.jianshu.io/upload_images/7756923-d5d83510884e9f28.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/700)
+
+抽象类InputStream实现了接口Closeable，FileInputStream继承了InputStream类。
+
+## FileInputStream
+创建FileInputStream有2种构造方法：FileInputStream(File file)、FileInputStream(String name)
+### 读取字节流
+### read()方法，每次读取一个字节
+read()方法每次读取一个字节，当无数据可读取时，会返回-1，注意汉字占2个字节缺点:频繁访问磁盘且效率低
+```
+int temp=0;
+while((temp=fis.read())!=-1){
+ System.out.println(temp);
+}
+```
+###  read(byte[] b)
+将数据读取至byte数组中，方法表示每次读取多个字节。方法返回int类型值，表示这次读取多少个字节，已经读到末尾，返回-1
+```
+byte[] bytes=new byte[1024];//每次读取1kb
+int temp=0；
+while((temp=fis.read(bytes))!=-1){
+ System.out.println(bytes,0,temp);
+}
+```
