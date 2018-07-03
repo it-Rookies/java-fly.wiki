@@ -52,3 +52,10 @@ fos.write(bytes);
 //推荐最后为了保证数据完全写入硬盘，因此需要执行刷新操作
 fos.flush();//强制写入
 ```
+# 字符流
+
+![](https://upload-images.jianshu.io/upload_images/7756923-d5aa405147147cb6.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/700)
+
+## FileReader
+### 创建FileReader
+FileReader(File file)和FileReader(String fileName) 
