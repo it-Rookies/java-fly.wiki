@@ -22,7 +22,7 @@ while((temp=fis.read())!=-1){
 byte[] bytes=new byte[1024];//每次读取1kb
 int temp=0；
 while((temp=fis.read(bytes))!=-1){
- System.out.println(bytes,0,temp);
+ System.out.println(temp);
 }
 ```
 ### 关闭流
@@ -59,3 +59,23 @@ fos.flush();//强制写入
 ## FileReader
 ### 创建FileReader
 FileReader(File file)和FileReader(String fileName) 
+```
+FileReader fr=new FileReader(filepath);
+```
+### 读取
+```
+char[] chars=new char[512];//读取1kb
+int temp=0;
+while((temp=fr.read(chars))!=-1){
+  System.out.println(new String(charts,0,temp));
+}
+```
+## FileWriter 
+### 创建FileWriter
+构造函数同FileOutputStream
+### 写入数据
+void write(String str);//写入字符串。当执行完此方法后，字符数据还并没有写入到目的文件中去。此时字符数据会保存在缓冲区中,若想使数据保存到目的文件中去，则需要适应刷新缓冲的的方法flush();
+# 缓冲流
+```
+
+```
