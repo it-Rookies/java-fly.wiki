@@ -162,3 +162,170 @@ ois.close();
 
 进一步学习：https://www.cnblogs.com/ygj0930/p/5827509.html
 
+# 案例
+## 字节流
+### FileInputStream&FileOutputStream
+```
+public class FileStream {
+    public static void main(String[] args) throws Exception {
+        FileInputStream in = new FileInputStream("from.txt");
+
+        //准备缓冲字节数组，大小为1024个字节
+        byte[] buf = new byte[1024];
+
+        //开始时间
+        long start = System.currentTimeMillis();
+
+        //in读取字节，将读取的字节保存到buf中。len为in向buf中保存的字节数
+        int len = in.read(buf);
+
+        //读取完成之后，释放资源
+        in.close();
+
+        //通过buf打印结果
+        System.out.println(new String(buf, 0, len));
+
+        FileOutputStream out = new FileOutputStream("to.txt");
+
+        //将buf中的字节数组写入到to.txt中
+        out.write(buf, 0, len);
+
+        //释放资源
+        out.close();
+
+        //结束时间
+        long end = System.currentTimeMillis();
+
+        //打印运行时间
+        System.out.println("运行时间为："+(end - start));
+    }
+}
+```
+```
+
+        FileInputStream fis=new FileInputStream("E:\\读取文件.txt");
+        byte[]bytes=new byte[1024];
+        int data;
+        while((data=fis.read(bytes))!=-1)
+        {
+            String str=new String(bytes,0,data);
+            System.out.println(str);
+        }
+        fis.close();
+    }
+```
+
+```
+FileOutputStream fos=new FileOutputStream("E:\\1.txt");
+        String word="高考是人生的分水岭";
+        byte[] bytes = word.getBytes();
+        fos.write(bytes);
+        fos.close();
+        System.out.println("写入成功!");        
+    }
+}
+```
+### BufferedInputStream&BufferedOutputStream
+```
+public class BufferedStream {
+    public static void main(String[] args) throws Exception {
+        BufferedInputStream in = new BufferedInputStream(
+                new FileInputStream("from.txt"));
+
+        //字节数组
+        byte[] buf = new byte[1024];
+
+        //开始时间
+        long start = System.currentTimeMillis();
+
+        //len为已读取的字节数
+        int len = in.read(buf);
+
+        //读取完成后，释放资源
+        in.close();
+
+        //打印读取的数据
+        System.out.println(new String(buf, 0, len));
+
+        BufferedOutputStream out = new BufferedOutputStream(new FileOutputStream("to.txt"));
+
+        //写入数据到to.txt
+        out.write(buf, 0, len);
+
+        //写入完成后，释放资源
+        out.close();
+
+        //结束时间
+        long end = System.currentTimeMillis();
+
+        //打印运行时间
+        System.out.println("运行时间为："+(end - start));
+    }
+}
+```
+## 字符流
+### FileReader&FileWriter
+```
+public class FileReaderAndWriter {
+    public static void main(String[] args) throws IOException {
+        FileReader reader = new FileReader("from.txt");
+
+        //1024大小的字符数组
+        char[] buf = new char[1024];
+
+        //reader读取字符，将读取的字符存入buf中。len为读取的字符数。
+        int len = reader.read(buf);
+
+        //读取完毕后。释放资源
+        reader.close();
+
+        //打印读取的信息
+        String str = new String(buf, 0, len);
+        System.out.println();
+
+        FileWriter writer = new FileWriter("to.txt");
+
+        //将读取的信息写入to.txt
+        writer.write(str);
+
+        //写入完成后，释放资源
+        writer.close();
+    }
+}
+```
+### BufferedReader&BufferedWriter
+
+```
+public class BufferedReaderAndWriter {
+    public static void main(String[] args) throws Exception{
+        BufferedReader test = new BufferedReader(new FileReader("from.txt"));
+
+        //BufferedReader中有一个readLine方法，返回一行字符串。循环打印
+        String line = null;
+        while ((line=test.readLine())!=null) {
+            System.out.println(line);
+        }
+
+        BufferedReader reader = new BufferedReader(new FileReader("from.txt"));
+
+        char[] buf = new char[1024];
+
+        //len为写入到buf的字符数
+        int len = reader.read(buf);
+
+        //读取完成了，释放资源
+        reader.close();
+
+        //通过buf字符获取字符串
+        String str = new String(buf, 0, len);
+
+        BufferedWriter writer = new BufferedWriter(new FileWriter("to.txt"));
+
+        //写入数据到to.txt
+        writer.write(str);
+
+        //写入完成后，释放资源
+        writer.close();
+    }
+}
+```
