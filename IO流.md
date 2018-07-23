@@ -131,18 +131,32 @@ ois.close();
 
 其他方法：
 1.File.exists();//判断文件或目录是否存在
+
 2.File.mkdir()//创建目录
+
 3.File.createnewFile()//创建文件
+
 4.File.canExecute()// 测试应用程序是否可以执行此抽象路径名表示的文件。
+
 5.File.canRead()// 测试应用程序是否可以读取此抽象路径名表示的文件。
+
 6.File.canWrite()·试应用程序是否可以修改此抽象路径名表示的文件。
+
 7.File.delete()// 删除此抽象路径名表示的文件或目录。
+
 8.File.getAbsoluteFile()// 返回此抽象路径名的绝对路径名形式。
+
 9.File.getAbsolutePath()// 返回此抽象路径名的绝对路径名字符串。
+
 10.File.getName()// 返回由此抽象路径名表示的文件或目录的名称。
+
 11.File. getParent()返回此抽象路径名父目录的路径名字符串；如果此路径名没有指定父目录，则返回 null。
-12.File. isAbsolute() 测试此抽象路径名是否为绝对路径名。
+
 13.File.isDirectory()测试此抽象路径名表示的文件是否是一个目录。
+
 14.File.isFile() 测试此抽象路径名表示的文件是否是一个标准文件。
+
 15.File.listFiles()返回一个抽象路径名数组，这些路径名表示此抽象路径名表示的目录中的文件。
+
+参考：https://www.jianshu.com/p/cf0e0e79ccef
 
