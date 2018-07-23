@@ -77,5 +77,72 @@ while((temp=fr.read(chars))!=-1){
 void write(String str);//写入字符串。当执行完此方法后，字符数据还并没有写入到目的文件中去。此时字符数据会保存在缓冲区中,若想使数据保存到目的文件中去，则需要适应刷新缓冲的的方法flush();
 # 缓冲流
 ```
+BufferedReader br=new BufferedReader(new FileReader(filename));
+String tem=null;
+//调用readLine()读取一行数据流
+while((tem=br.readLine())!=null){
+ System.out.println(tem);
+}
+br.close();
 
+
+BufferedWriter bw=new BufferedWriter(new FileWriter(filename));
+String str="test";
+bw.write(str);
+bw.newLine();//写入行分隔符
+bw.flush();
+//关闭流
+bw.close();
 ```
+# 转换流
+```
+FileInputStream fis=new FileInputStream(filePath);
+InputStreamReader isr=new InputStreamReader(fis);
+BufferedReader br=new BufferedReader(isr);
+Strint temp=null;
+//调用readLine()读取一行数据流
+while((temp=br.readLine())!=null){
+    System.out.println(temp)
+}
+
+//关闭流
+br.close();//只用关闭最外层的包装流
+```
+# 序列化
+```
+//创建对象,这里的对象需要序列化（序列化：在Java中使我们的类实现Serilizable）
+User user=new User();
+ObjectOutputStream oos=new ObjectOutputStream(new FileOutputStream(filepath));
+ooa.writeObject(oos);
+oos.flush();
+oos.close();
+
+//反序列
+ObjectInputStream ois=new ObjectInputStream(new FileInputSteam(filepath));
+ois.readObject();
+ois.close();
+```
+# File
+1. file和流无关，不能通过完成读写操作
+2. file是文件和目录路径名的抽象变现形式
+3.File构造方法：
+4.File(Sting pathname);
+5.File(URI uri );
+
+其他方法：
+1.File.exists();//判断文件或目录是否存在
+2.File.mkdir()//创建目录
+3.File.createnewFile()//创建文件
+4.File.canExecute()// 测试应用程序是否可以执行此抽象路径名表示的文件。
+5.File.canRead()// 测试应用程序是否可以读取此抽象路径名表示的文件。
+6.File.canWrite()·试应用程序是否可以修改此抽象路径名表示的文件。
+7.File.delete()// 删除此抽象路径名表示的文件或目录。
+8.File.getAbsoluteFile()// 返回此抽象路径名的绝对路径名形式。
+9.File.getAbsolutePath()// 返回此抽象路径名的绝对路径名字符串。
+10.File.getName()// 返回由此抽象路径名表示的文件或目录的名称。
+11.File. getParent()返回此抽象路径名父目录的路径名字符串；如果此路径名没有指定父目录，则返回 null。
+12.File. isAbsolute() 测试此抽象路径名是否为绝对路径名。
+13.File.isDirectory()测试此抽象路径名表示的文件是否是一个目录。
+14.File.isFile() 测试此抽象路径名表示的文件是否是一个标准文件。
+15.File.listFiles()返回一个抽象路径名数组，这些路径名表示此抽象路径名表示的目录中的文件。
+
